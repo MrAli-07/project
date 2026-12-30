@@ -1,0 +1,588 @@
+/* =====================================
+   1. VARIABLES AND BASE
+===================================== */
+
+:root {
+    --background: #0f172a;
+    --surface: #1e293b;
+    --surface-light: #334155;
+    --primary: #5457e0;
+    --accent: #a5a8ff;
+    --text: #f1f5f9;
+    --muted: #a3b1c6;
+    --green: #4ade80;
+    --red: #fb8080;
+    --border: #3b4a61;
+    color-scheme: dark;
+}
+
+/* Light mode: only the variables change */
+body.light {
+    --background: #f1f3f9;
+    --surface: #ffffff;
+    --surface-light: #e4e8f2;
+    --accent: #4346c8;
+    --text: #172033;
+    --muted: #56627a;
+    --green: #15803d;
+    --red: #c81e1e;
+    --border: #cfd6e4;
+    color-scheme: light;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* A hidden element stays hidden, even with display: flex */
+[hidden] {
+    display: none !important;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+h1 {
+    font-size: 26px;
+}
+
+h2 {
+    font-size: 18px;
+    margin-bottom: 14px;
+}
+
+/* =====================================
+   2. BUTTONS AND FIELDS
+===================================== */
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 15px;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button:disabled {
+    background: #64748b;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.secondary-button {
+    background: var(--surface-light);
+    color: var(--text);
+}
+
+.danger-button,
+.delete-button {
+    background: #dc2626;
+}
+
+.details-button {
+    background: #0f766e;
+}
+
+.edit-button {
+    background: #2563eb;
+}
+
+.icon-button {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 7px 11px;
+    font-size: 17px;
+}
+
+input,
+select {
+    width: 100%;
+    height: 42px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 10px;
+    font: inherit;
+}
+
+button:focus-visible,
+input:focus,
+select:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+input.invalid,
+select.invalid {
+    border-color: var(--red);
+}
+
+.field-error {
+    display: block;
+    min-height: 20px;
+    color: var(--red);
+    font-size: 13px;
+}
+
+/* =====================================
+   3. NAVBAR AND SIDEBAR
+===================================== */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* "auto" takes all the free space and pushes the block to the end of the line */
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-inline-start: auto;
+}
+
+.navbar .language-select {
+    width: auto;
+    padding: 8px;
+}
+
+.current-user-info {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.menu-button {
+    display: none;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    min-height: calc(100vh - 130px);
+}
+
+.sidebar {
+    background: var(--surface);
+    border-inline-end: 1px solid var(--border);
+    padding: 16px 12px;
+}
+
+.sidebar nav {
+    position: sticky;
+    top: 85px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nav-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 15px;
+    text-align: start;
+}
+
+.nav-button:hover {
+    background: var(--surface-light);
+    color: var(--text);
+    opacity: 1;
+}
+
+.nav-button.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* =====================================
+   4. PAGE CONTENT
+===================================== */
+
+.content {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.page-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.panel,
+.chart-card,
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.panel {
+    margin-bottom: 20px;
+    padding: 16px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px 16px;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.filters label {
+    flex: 1 1 150px;
+}
+
+.filters span {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =====================================
+   5. DASHBOARD
+===================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.stat-card h2 {
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.stat-card p {
+    font-size: 21px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.chart-wide {
+    grid-column: 1 / -1;
+}
+
+.chart-wrapper {
+    position: relative;
+    height: 250px;
+}
+
+.chart-wide .chart-wrapper {
+    height: 320px;
+}
+
+/* =====================================
+   6. TABLES AND PAGINATION
+===================================== */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    text-align: start;
+    white-space: nowrap;
+}
+
+td button {
+    padding: 6px 7px;
+    margin-inline-end: 4px;
+    font-size: 13px;
+}
+
+.sort-button {
+    background: transparent;
+    color: var(--text);
+    padding: 4px 0;
+    font-weight: bold;
+}
+
+.income-text,
+.respected-text,
+.reached-text,
+.active-text {
+    color: var(--green);
+}
+
+.expense-text,
+.exceeded-text,
+.inactive-text {
+    color: var(--red);
+}
+
+.empty-message {
+    padding: 24px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.pagination,
+.pagination label,
+.page-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagination {
+    justify-content: space-between;
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.pagination select {
+    width: 80px;
+}
+
+footer {
+    padding: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    text-align: center;
+}
+
+/* =====================================
+   7. LOGIN
+===================================== */
+
+.auth-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    text-align: center;
+}
+
+.auth-subtitle {
+    margin-bottom: 20px;
+    color: var(--muted);
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: start;
+}
+
+.auth-card form button {
+    margin-top: 8px;
+}
+
+#authMessage {
+    min-height: 24px;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.auth-switch {
+    margin: 10px 0 18px;
+    font-size: 14px;
+}
+
+.auth-switch button {
+    padding: 4px;
+    background: transparent;
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+/* =====================================
+   8. SWEETALERT2 MODALS
+===================================== */
+
+div.swal2-popup {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.swal2-popup h2.swal2-title {
+    font-size: 21px;
+}
+
+.details-list {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 8px 14px;
+    text-align: start;
+    font-size: 15px;
+}
+
+.details-list dt {
+    color: var(--muted);
+}
+
+.details-list dd {
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   9. RESPONSIVE
+===================================== */
+
+/* Tablet: the sidebar hides behind a button */
+@media (max-width: 900px) {
+
+    .menu-button {
+        display: block;
+    }
+
+    .layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sidebar {
+        display: none;
+        position: sticky;
+        top: 61px;
+        z-index: 10;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar.open {
+        display: block;
+    }
+
+    .stats,
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        padding: 10px 14px;
+    }
+
+    .navbar-actions {
+        width: 100%;
+    }
+
+    .current-user-info {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .sidebar {
+        top: 112px;
+    }
+
+    .content {
+        padding: 16px 12px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-card p {
+        font-size: 17px;
+    }
+
+    .charts,
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

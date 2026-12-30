@@ -1,0 +1,44 @@
+{
+  "categories": [
+    { "id": "Food", "name": "Food", "type": "expense", "description": "" },
+    { "id": "Transport", "name": "Transport", "type": "expense", "description": "" },
+    { "id": "Shopping", "name": "Shopping", "type": "expense", "description": "" },
+    { "id": "Bills", "name": "Bills", "type": "expense", "description": "" },
+    { "id": "Health", "name": "Health", "type": "expense", "description": "" },
+    { "id": "Salary", "name": "Salary", "type": "income", "description": "" },
+    { "id": "Other", "name": "Other", "type": "both", "description": "" }
+  ],
+  "transactions": [
+    { "name": "Salaire", "type": "income", "category": "Salary", "amount": 8000, "monthsAgo": 0, "day": 1 },
+    { "name": "Marjane", "type": "expense", "category": "Food", "amount": 850, "monthsAgo": 0, "day": 4 },
+    { "name": "Tramway", "type": "expense", "category": "Transport", "amount": 230, "monthsAgo": 0, "day": 6 },
+    { "name": "Électricité", "type": "expense", "category": "Bills", "amount": 410, "monthsAgo": 0, "day": 10 },
+    { "name": "Veste", "type": "expense", "category": "Shopping", "amount": 690, "monthsAgo": 0, "day": 15 },
+    { "name": "Salaire", "type": "income", "category": "Salary", "amount": 8000, "monthsAgo": 1, "day": 1 },
+    { "name": "Courses du mois", "type": "expense", "category": "Food", "amount": 1240, "monthsAgo": 1, "day": 5 },
+    { "name": "Internet", "type": "expense", "category": "Bills", "amount": 249, "monthsAgo": 1, "day": 8 },
+    { "name": "Pharmacie", "type": "expense", "category": "Health", "amount": 180, "monthsAgo": 1, "day": 19 },
+    { "name": "Salaire", "type": "income", "category": "Salary", "amount": 8000, "monthsAgo": 2, "day": 1 },
+    { "name": "Vente téléphone", "type": "income", "category": "Other", "amount": 1500, "monthsAgo": 2, "day": 12 },
+    { "name": "Train Casa-Rabat", "type": "expense", "category": "Transport", "amount": 160, "monthsAgo": 2, "day": 14 },
+    { "name": "Courses du mois", "type": "expense", "category": "Food", "amount": 1100, "monthsAgo": 2, "day": 6 },
+    { "name": "Salaire", "type": "income", "category": "Salary", "amount": 7600, "monthsAgo": 3, "day": 1 },
+    { "name": "Rentrée", "type": "expense", "category": "Shopping", "amount": 2300, "monthsAgo": 3, "day": 9 },
+    { "name": "Eau et électricité", "type": "expense", "category": "Bills", "amount": 520, "monthsAgo": 3, "day": 11 },
+    { "name": "Salaire", "type": "income", "category": "Salary", "amount": 7600, "monthsAgo": 4, "day": 1 },
+    { "name": "Dentiste", "type": "expense", "category": "Health", "amount": 900, "monthsAgo": 4, "day": 17 },
+    { "name": "Courses du mois", "type": "expense", "category": "Food", "amount": 1310, "monthsAgo": 4, "day": 7 },
+    { "name": "Salaire", "type": "income", "category": "Salary", "amount": 7600, "monthsAgo": 5, "day": 1 },
+    { "name": "Voyage", "type": "expense", "category": "Other", "amount": 2800, "monthsAgo": 5, "day": 20 }
+  ],
+  "budgets": [
+    { "category": "Food", "amount": 1500, "period": "month" },
+    { "category": "Shopping", "amount": 500, "period": "month" },
+    { "category": "Transport", "amount": 4000, "period": "year" }
+  ],
+  "goals": [
+    { "name": "Ordinateur portable", "target": 9000, "saved": 5400, "monthsAgo": -4, "day": 30 },
+    { "name": "Fonds d'urgence", "target": 5000, "saved": 5000, "monthsAgo": -1, "day": 15 },
+    { "name": "Permis de conduire", "target": 4000, "saved": 1200, "monthsAgo": -7, "day": 1 }
+  ]
+}

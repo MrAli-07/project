@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseTracker</title>
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- LOGIN AND REGISTRATION -->
+    <section id="authSection" class="auth-section">
+        <div class="auth-card">
+            <img src="assets/logo.svg" alt="" width="56" height="56" class="auth-logo">
+            <h1>ExpenseTracker</h1>
+            <p class="auth-subtitle" data-i18n="welcome">Bienvenue !</p>
+
+            <form id="loginForm" novalidate>
+                <label for="loginEmail" data-i18n="email">E-mail</label>
+                <input type="email" id="loginEmail" autocomplete="username">
+
+                <label for="loginPassword" data-i18n="password">Mot de passe</label>
+                <input type="password" id="loginPassword" autocomplete="current-password">
+
+                <button type="submit" data-i18n="login">Se connecter</button>
+            </form>
+
+            <form id="registerForm" novalidate hidden>
+                <label for="registerName" data-i18n="fullName">Nom complet</label>
+                <input type="text" id="registerName" autocomplete="name">
+
+                <label for="registerEmail" data-i18n="email">E-mail</label>
+                <input type="email" id="registerEmail" autocomplete="email">
+
+                <label for="registerPassword" data-i18n="password">Mot de passe</label>
+                <input type="password" id="registerPassword" autocomplete="new-password">
+
+                <label for="confirmPassword" data-i18n="confirmPassword">Confirmer le mot de passe</label>
+                <input type="password" id="confirmPassword" autocomplete="new-password">
+
+                <button type="submit" data-i18n="createAccount">Créer un compte</button>
+            </form>
+
+            <p id="authMessage" role="status"></p>
+
+            <p class="auth-switch" id="loginSwitch">
+                <span data-i18n="noAccount">Pas encore de compte ?</span>
+                <button type="button" id="showRegister" data-i18n="register">S'inscrire</button>
+            </p>
+
+            <p class="auth-switch" id="registerSwitch" hidden>
+                <span data-i18n="haveAccount">Déjà un compte ?</span>
+                <button type="button" id="showLogin" data-i18n="login">Se connecter</button>
+            </p>
+
+            <select id="authLanguage" class="language-select" aria-label="Langue / Language / اللغة">
+                <option value="fr">Français</option>
+                <option value="en">English</option>
+                <option value="ar">العربية</option>
+            </select>
+        </div>
+    </section>
+
+    <!-- APPLICATION (visible after login) -->
+    <div id="appShell" hidden>
+
+        <!-- NAVBAR: logo, language, theme, user, logout -->
+        <header class="navbar">
+            <button type="button" id="menuButton" class="icon-button menu-button" aria-label="Menu" aria-expanded="false" aria-controls="sidebar">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="brand">
+                <img src="assets/logo.svg" alt="Logo ExpenseTracker" width="36" height="36">
+                <span>ExpenseTracker</span>
+            </div>
+
+            <div class="navbar-actions">
+                <select id="navLanguage" class="language-select" aria-label="Langue / Language / اللغة">
+                    <option value="fr">Français</option>
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                </select>
+                <button type="button" id="themeButton" class="icon-button" aria-label="Mode sombre / clair">
+                    <i class="bi bi-moon-stars"></i>
+                </button>
+                <span id="currentUserInfo" class="current-user-info"></span>
+                <button type="button" id="logoutButton" class="danger-button" data-i18n="logout">Déconnexion</button>
+            </div>
+        </header>
+
+        <div class="layout">
+
+            <!-- SIDEBAR: dashboard and 5 entities -->
+            <aside id="sidebar" class="sidebar">
+                <nav id="mainMenu" aria-label="Menu principal">
+                    <button type="button" class="nav-button" data-page="dashboard">
+                        <i class="bi bi-speedometer2"></i> <span data-i18n="dashboard">Tableau de bord</span>
+                    </button>
+                    <button type="button" class="nav-button" data-page="transactions">
+                        <i class="bi bi-arrow-left-right"></i> <span data-i18n="transactions">Transactions</span>
+                    </button>
+                    <button type="button" class="nav-button" data-page="budgets">
+                        <i class="bi bi-wallet2"></i> <span data-i18n="budgets">Budgets</span>
+                    </button>
+                    <button type="button" class="nav-button" data-page="categories">
+                        <i class="bi bi-tags"></i> <span data-i18n="categories">Catégories</span>
+                    </button>
+                    <button type="button" class="nav-button" data-page="goals">
+                        <i class="bi bi-bullseye"></i> <span data-i18n="goals">Objectifs</span>
+                    </button>
+                    <button type="button" class="nav-button" data-page="users" id="usersNavButton">
+                        <i class="bi bi-people"></i> <span data-i18n="users">Utilisateurs</span>
+                    </button>
+                </nav>
+            </aside>
+
+            <main class="content">
+
+                <!-- DASHBOARD -->
+                <section id="page-dashboard" class="page">
+
+                    <div class="page-heading">
+                        <h1 data-i18n="dashboard">Tableau de bord</h1>
+                        <button type="button" id="resetData" class="secondary-button" data-i18n="resetData">Réinitialiser les données</button>
+                    </div>
+
+                    <!-- Dynamic filters: they update the cards AND the charts -->
+                    <div class="filters">
+                        <label>
+                            <span data-i18n="period">Période</span>
+                            <select id="dashPeriod"></select>
+                        </label>
+                        <label>
+                            <span data-i18n="type">Type</span>
+                            <select id="dashType"></select>
+                        </label>
+                        <label>
+                            <span data-i18n="category">Catégorie</span>
+                            <select id="dashCategory"></select>
+                        </label>
+                    </div>
+
+                    <!-- KPIs -->
+                    <div class="stats">
+                        <div class="stat-card"><h2 data-i18n="balance">Solde</h2><p id="balance">0</p></div>
+                        <div class="stat-card"><h2 data-i18n="totalIncome">Revenus totaux</h2><p id="income">0</p></div>
+                        <div class="stat-card"><h2 data-i18n="totalExpenses">Dépenses totales</h2><p id="expenses">0</p></div>
+                        <div class="stat-card"><h2 data-i18n="transactions">Transactions</h2><p id="totalTransactions">0</p></div>
+                        <div class="stat-card"><h2 data-i18n="averageExpense">Dépense moyenne</h2><p id="averageExpense">0</p></div>
+                        <div class="stat-card"><h2 data-i18n="savingsRate">Taux d'épargne</h2><p id="savingsRate">0</p></div>
+                        <div class="stat-card"><h2 data-i18n="exceededBudgets">Budgets dépassés</h2><p id="exceededBudgets">0</p></div>
+                        <div class="stat-card"><h2 data-i18n="reachedGoals">Objectifs atteints</h2><p id="reachedGoals">0</p></div>
+                    </div>
+
+                    <!-- 5 CHARTS -->
+                    <div class="charts">
+                        <div class="chart-card">
+                            <h2 data-i18n="chartExpenses">Dépenses par catégorie</h2>
+                            <div class="chart-wrapper"><canvas id="expenseChart"></canvas></div>
+                        </div>
+                        <div class="chart-card">
+                            <h2 data-i18n="chartIncome">Revenus par catégorie</h2>
+                            <div class="chart-wrapper"><canvas id="incomeChart"></canvas></div>
+                        </div>
+                        <div class="chart-card">
+                            <h2 data-i18n="chartComparison">Revenus et dépenses</h2>
+                            <div class="chart-wrapper"><canvas id="comparisonChart"></canvas></div>
+                        </div>
+                        <div class="chart-card">
+                            <h2 data-i18n="chartMonthly">Évolution sur 6 mois</h2>
+                            <div class="chart-wrapper"><canvas id="monthlyChart"></canvas></div>
+                        </div>
+                        <div class="chart-card chart-wide">
+                            <h2 data-i18n="chartRadar">Comparaison des dépenses</h2>
+                            <div class="chart-wrapper"><canvas id="radarChart"></canvas></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- THE 5 ENTITIES: their content is created by the EntityPage class (script.js) -->
+                <div id="page-transactions" class="page" hidden></div>
+                <div id="page-budgets" class="page" hidden></div>
+                <div id="page-categories" class="page" hidden></div>
+                <div id="page-goals" class="page" hidden></div>
+                <div id="page-users" class="page" hidden></div>
+
+            </main>
+        </div>
+
+        <footer>
+            <p>ExpenseTracker - <span data-i18n="slogan">Gestion des finances personnelles</span></p>
+        </footer>
+    </div>
+
+    <!-- Libraries allowed by the assignment -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Our code -->
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
